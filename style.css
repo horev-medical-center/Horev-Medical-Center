@@ -1,0 +1,76 @@
+
+/* PREMIUM CUSTOM CURSOR */
+@media (hover:hover) and (pointer:fine) {
+ body { cursor: none; }
+ a, button, input, select, textarea { cursor: none; }
+
+ .custom-cursor {
+  position:fixed;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:#c5a46d;
+  pointer-events:none;
+  z-index:99999;
+  transform:translate(-50%,-50%);
+  transition:width .25s,height .25s,background .25s;
+ }
+ .custom-cursor.active {
+  width:45px;
+  height:45px;
+  background:rgba(197,164,109,.25);
+  border:1px solid #c5a46d;
+ }
+}
+
+/* DOCTOR IMAGE POSITION */
+.hero {
+ background-position:center 20%;
+}
+
+/* 3D MEDICAL OBJECT */
+.hero-3d {
+ position:absolute;
+ right:9%;
+ top:30%;
+ width:190px;
+ height:190px;
+ display:grid;
+ place-items:center;
+ perspective:800px;
+ z-index:2;
+ animation:float3d 5s ease-in-out infinite;
+}
+.medical-orb {
+ width:150px;
+ height:150px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:85px;
+ color:white;
+ background:linear-gradient(145deg,#d8bd8d,#9c7540);
+ border:2px solid #f3dfb9;
+ box-shadow:
+  inset -15px -15px 30px #65451c,
+  inset 10px 10px 25px #fff7,
+  0 20px 60px #0005;
+ transform-style:preserve-3d;
+ transition:transform .2s ease-out;
+}
+.medical-orb span {
+ transform:translateZ(25px);
+ text-shadow:0 5px 15px #3338;
+}
+@keyframes float3d {
+ 0%,100%{transform:translateY(0) rotateY(-10deg)}
+ 50%{transform:translateY(-22px) rotateY(10deg)}
+}
+.hero {position:relative;overflow:hidden}
+@media(max-width:900px) {
+ .hero-3d {right:5%;top:12%;width:90px;height:90px;opacity:.8}
+ .medical-orb {width:75px;height:75px;font-size:42px}
+}
+@media(max-width:600px) {
+ .hero-3d {top:12%;right:5%}
+}
